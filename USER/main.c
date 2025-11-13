@@ -88,22 +88,22 @@ void Creat_Function( void )
 		printf("Creat App_Uart_Task falied\n");  
 	}
 	
-	// /* Create the task, storing the handle. */
-    // Nvdm_Task_xReturned = xTaskCreate(
-	// 				App_Nvdm_Task,       /* Function that implements the task. */
-    //                 "NVDM",          /* Text name for the task. */
-    //                 NVDM_STACK_SIZE,      /* Stack size in words, not bytes. */
-    //                 (void *)NVDM_TASK_LOG,    /* Parameter passed into the task. */
-    //                 NVDM_Task_Priority,/* Priority at which the task is created. */
-    //                 &Nvdm_Task_xHandle );      /* Used to pass out the created task's handle. */
-	// if(Nvdm_Task_xReturned)
-	// {
-	// 	printf("Creat App_Nvdm_Task sucessful\n");  
-	// }
-	// else
-	// {
-	// 	printf("Creat App_Nvdm_Task falied\n");  
-	// }
+	/* Create the task, storing the handle. */
+    Nvdm_Task_xReturned = xTaskCreate(
+					App_Nvdm_Task,       /* Function that implements the task. */
+                    "NVDM",          /* Text name for the task. */
+                    NVDM_STACK_SIZE,      /* Stack size in words, not bytes. */
+                    (void *)NVDM_TASK_LOG,    /* Parameter passed into the task. */
+                    NVDM_Task_Priority,/* Priority at which the task is created. */
+                    &Nvdm_Task_xHandle );      /* Used to pass out the created task's handle. */
+	if(Nvdm_Task_xReturned)
+	{
+		printf("Creat App_Nvdm_Task sucessful\n");  
+	}
+	else
+	{
+		printf("Creat App_Nvdm_Task falied\n");  
+	}
 
     /* Create the task, storing the handle. */
     OLED_Task_xReturned = xTaskCreate(
